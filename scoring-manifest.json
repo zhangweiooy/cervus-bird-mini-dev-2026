@@ -1,0 +1,78 @@
+{
+  "databases": {
+    "california_schools": {
+      "filename": "california_schools.sqlite",
+      "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983"
+    },
+    "card_games": {
+      "filename": "card_games.sqlite",
+      "sha256": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227"
+    },
+    "codebase_community": {
+      "filename": "codebase_community.sqlite",
+      "sha256": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d"
+    },
+    "debit_card_specializing": {
+      "filename": "debit_card_specializing.sqlite",
+      "sha256": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691"
+    },
+    "european_football_2": {
+      "filename": "european_football_2.sqlite",
+      "sha256": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536"
+    },
+    "financial": {
+      "filename": "financial.sqlite",
+      "sha256": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e"
+    },
+    "formula_1": {
+      "filename": "formula_1.sqlite",
+      "sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d"
+    },
+    "student_club": {
+      "filename": "student_club.sqlite",
+      "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77"
+    },
+    "superhero": {
+      "filename": "superhero.sqlite",
+      "sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1"
+    },
+    "thrombosis_prediction": {
+      "filename": "thrombosis_prediction.sqlite",
+      "sha256": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00"
+    },
+    "toxicology": {
+      "filename": "toxicology.sqlite",
+      "sha256": "4df4094208e0799d5e5f0e2b5bc5c415cf87b1208ebaf8f4c14c7af445b682c5"
+    }
+  },
+  "dataset": {
+    "frozen_jsonl_sha256": "926af2a0d1b47e5d0d15a7aa8a34d4721007f4550a881555b6a89496b54a2606",
+    "questions": 500,
+    "repository": "birdsql/bird_mini_dev",
+    "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+    "split": "mini_dev_sqlite"
+  },
+  "predictions": {
+    "filename": "sqlite-predictions.jsonl",
+    "non_null_sql": 475,
+    "prediction_rows": 500,
+    "sha256": "faf276e51061d9e034a5a7d23a7cf37888d8d19ca96dfa6abe002b9a9c1014da"
+  },
+  "runtime": {
+    "gitCommit": "d24c86b2ac3be8883e8a437a8c61e74c60bed0ad",
+    "imageId": "sha256:e9b746fc9c58709036c9a3050f6e89ce6266392c4a55d18cf3405e81638be8a3",
+    "wheelSha256": "8cc5ac3a6014cc04601125ffbd0865105b21da8f15ed0d92cc582d9b3d44352c",
+    "worktreeSha256": "a220ccb393c1ad2a57649916b7fc4403a30b0cb7a00dbb92ea3d5acb8f4ae45e"
+  },
+  "scorer": {
+    "helper": {
+      "sha256": "f6943d249caac5aeaef9bce21d43dbf29dcef85a0c965a76df032a9542f308bf",
+      "url": "https://raw.githubusercontent.com/bird-bench/mini_dev/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_utils.py"
+    },
+    "script": {
+      "sha256": "da1bbcd4530be83692d7c650c814ea9704bb710d0c953eb75d02ccb38233cf89",
+      "url": "https://raw.githubusercontent.com/bird-bench/mini_dev/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_ex.py"
+    }
+  },
+  "sqlite_version": "3.49.1"
+}
