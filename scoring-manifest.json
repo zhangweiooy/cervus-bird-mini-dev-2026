@@ -1,78 +1,252 @@
 {
-  "databases": {
-    "california_schools": {
-      "filename": "california_schools.sqlite",
-      "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983"
-    },
-    "card_games": {
-      "filename": "card_games.sqlite",
-      "sha256": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227"
-    },
-    "codebase_community": {
-      "filename": "codebase_community.sqlite",
-      "sha256": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d"
-    },
-    "debit_card_specializing": {
-      "filename": "debit_card_specializing.sqlite",
-      "sha256": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691"
-    },
-    "european_football_2": {
-      "filename": "european_football_2.sqlite",
-      "sha256": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536"
-    },
-    "financial": {
-      "filename": "financial.sqlite",
-      "sha256": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e"
-    },
-    "formula_1": {
-      "filename": "formula_1.sqlite",
-      "sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d"
-    },
-    "student_club": {
-      "filename": "student_club.sqlite",
-      "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77"
-    },
-    "superhero": {
-      "filename": "superhero.sqlite",
-      "sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1"
-    },
-    "thrombosis_prediction": {
-      "filename": "thrombosis_prediction.sqlite",
-      "sha256": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00"
-    },
-    "toxicology": {
-      "filename": "toxicology.sqlite",
-      "sha256": "4df4094208e0799d5e5f0e2b5bc5c415cf87b1208ebaf8f4c14c7af445b682c5"
-    }
-  },
-  "dataset": {
-    "frozen_jsonl_sha256": "926af2a0d1b47e5d0d15a7aa8a34d4721007f4550a881555b6a89496b54a2606",
-    "questions": 500,
-    "repository": "birdsql/bird_mini_dev",
-    "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
-    "split": "mini_dev_sqlite"
+  "dataset": "birdsql/bird_mini_dev",
+  "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+  "references": {
+    "sqlite": "926af2a0d1b47e5d0d15a7aa8a34d4721007f4550a881555b6a89496b54a2606",
+    "mysql": "4012f6afbcbe12733e64ac563192ff80d87a2664d55f41fe55a3bc71e15cfdc6",
+    "postgresql": "ff8b561724d8e643bc906434e9e612cc43a782a385764f1c288ffe82c73cbc2c"
   },
   "predictions": {
-    "filename": "sqlite-predictions.jsonl",
-    "non_null_sql": 475,
-    "prediction_rows": 500,
-    "sha256": "faf276e51061d9e034a5a7d23a7cf37888d8d19ca96dfa6abe002b9a9c1014da"
+    "sqlite": "9206c78f6f3e1c7abd5de8d7812e0c59ed10512bfaba2f95120f64c3416db4e6",
+    "mysql": "3e5979c5215a51854fabd5c75306e5a8640dfc2708214dcd3ab749e962baefa9",
+    "postgresql": "cab30ef53add2ef0088686111c867c1eb7b1ab05e0f0823e6ab7424fbe8d3412"
+  },
+  "sqlite_files": {
+    "california_schools": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983",
+    "card_games": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227",
+    "codebase_community": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d",
+    "debit_card_specializing": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+    "european_football_2": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536",
+    "financial": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+    "formula_1": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d",
+    "student_club": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77",
+    "superhero": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1",
+    "thrombosis_prediction": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00",
+    "toxicology": "4df4094208e0799d5e5f0e2b5bc5c415cf87b1208ebaf8f4c14c7af445b682c5"
+  },
+  "server_seeds": [
+    {
+      "dialect": "mysql",
+      "database": "toxicology",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:d5d3534cae2bcf524b3a7e5d1b51b85c6ecaec1c02844ca4fbca9c8996fd9366",
+      "layer": "sha256:7e4dd308773c348667063791b45fdafe796e5f014326790dd8d644ad95a4eb45",
+      "seed_sha256": "890db37795020fa5135d3edb0797343466eb4b2026b5a99abb080d36b8b6bae8",
+      "seed_bytes": 209877
+    },
+    {
+      "dialect": "mysql",
+      "database": "superhero",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:80e61f53bdd9a10a90d9a0d88c12f24f25d8bb541370ca6fd5ef468d56e64ff7",
+      "layer": "sha256:0b52acf983413421132448c712cb19db3a7efa1a90cc4a10b54bde64f6525cf3",
+      "seed_sha256": "330915f84d308360097c8802b9777040a144777aa7ad9ffd235f465145e3dcbf",
+      "seed_bytes": 54883
+    },
+    {
+      "dialect": "mysql",
+      "database": "student_club",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:4cbd9142d1df0e43a770090fc416f973b62ee04f28699b66f234e7694974e08e",
+      "layer": "sha256:9d4f4af472b12beb853793dd4856f820c5b57c8c5164ad7730ed1c51c29cf5f2",
+      "seed_sha256": "e01d879b2bebe69e6111eb7f02c1dc50567b49c95024b48a076a5f4d76774c5b",
+      "seed_bytes": 430120
+    },
+    {
+      "dialect": "mysql",
+      "database": "thrombosis_prediction",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:42c5a1ea4ce78804a0529250b60215a4d1d3bf6c6246e24d40e4ae19f0653743",
+      "layer": "sha256:971b29a8d2ca945345686249e67ffdb54f48e31f6e1e38bfd2c8a303ffce757c",
+      "seed_sha256": "ef1cca2426eb8e930c15d0d50d82fa0f69098235bac1db2c688a9afd5a9b8a39",
+      "seed_bytes": 641671
+    },
+    {
+      "dialect": "mysql",
+      "database": "california_schools",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:e9c8bcca72d2a09bfbf49a6bf59d179e9bc0bf79d35fd89ed82b0619dd3e5308",
+      "layer": "sha256:3b996eb7a2279d4e73b3c2558d456f853f7f41449f897a87841ef44690b3249c",
+      "seed_sha256": "21791f6fdd9998c12a9f29915d074b8085bcb5ad3bf58ae9512743340d696010",
+      "seed_bytes": 2517735
+    },
+    {
+      "dialect": "mysql",
+      "database": "debit_card_specializing",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:4aa054832f1f0d4b1a4027f2e208994afa58491655975ea1af6cc7b54e8e52f9",
+      "layer": "sha256:ad85f7a98c64e4140b285291d81da8b96569b20e88f69fa5e43c31df0ce413e3",
+      "seed_sha256": "947d489477f01900e5cd52af059601d62d701c0cd8b970e388a56c97cf9ba017",
+      "seed_bytes": 3197216
+    },
+    {
+      "dialect": "mysql",
+      "database": "formula_1",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:4a94ece4453a89b7b53b407197571183d222d93b44433eb93dceeb79a5b5e6fe",
+      "layer": "sha256:4d254cdef95c77f88b262ff77674cc0008711e3f7476e9746df4ced3068a7c87",
+      "seed_sha256": "2eac45f5eda92f867e544053d04e0d476a633e5635b3501ea3fd95f85ec31022",
+      "seed_bytes": 5585402
+    },
+    {
+      "dialect": "mysql",
+      "database": "financial",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:737b0b704dd91c6d4f12676e3d127b6c95518041372f017c25cb34da99c872be",
+      "layer": "sha256:c622d220fed2cedc30858ce6ff4c29fb8a9ba4bcff755a7964725d0a4722d2f2",
+      "seed_sha256": "a26719077566739a951d527e8db62895f6b53cd0c42f21ea4a2ee8bc2a0c7f49",
+      "seed_bytes": 15381721
+    },
+    {
+      "dialect": "postgresql",
+      "database": "superhero",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:868462f884be2224e51890f18d8e47bdc3be9eeb4be8ab747623221b3003c24d",
+      "layer": "sha256:5b8fcef46ac26ab5d55e3a4de727ee90749aee151612c787bbc9a68d4b6bb5a8",
+      "seed_sha256": "cb9c9aed5b8436730aa850bfde846fc88f25a35e7e037eba667269b3fc7c0bc1",
+      "seed_bytes": 43641
+    },
+    {
+      "dialect": "postgresql",
+      "database": "toxicology",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:9a9e6c4f119bdb7284933a6f370f8c06b04fd7d371b72849ede3036bbceae67a",
+      "layer": "sha256:e4a065e17759cd04ac48264087394d03453330b20c739dbe8507469c3c3f2cd8",
+      "seed_sha256": "8ea87218562256f6b437fd4903b76022a92e00e76bd2ec326157dd0e0b9eb75e",
+      "seed_bytes": 132234
+    },
+    {
+      "dialect": "postgresql",
+      "database": "student_club",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:44f4b7f10f080e1f12ca0a39f733e78c13e5da408f141ef2e301870a7e9de517",
+      "layer": "sha256:9b17f2ad31d75d432e2700cf7b20ef0227a17f191f33c7219fd656b889e6d1ae",
+      "seed_sha256": "3eaa2557daf636b97943135d51ae97e6acfc62078bd728847c3e1c53367abfb5",
+      "seed_bytes": 347750
+    },
+    {
+      "dialect": "postgresql",
+      "database": "thrombosis_prediction",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:5e432c1fbbbd35ae58eb24067992429d10187dc96f697badcdd8bd2b814059a6",
+      "layer": "sha256:94830f6cb54d4865284bd3e44c416d4733c78e7d03432195a450fe8a3a9895e6",
+      "seed_sha256": "c83d993557af0b358fe9e8ba539c29c55b76720adcac1410c5c3c42791cf77c3",
+      "seed_bytes": 451954
+    },
+    {
+      "dialect": "postgresql",
+      "database": "california_schools",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:0e8912514a0c472de767df72cecc6c15800a64582a031e3d5c3aaeb43c366df9",
+      "layer": "sha256:497acba196783f40758ffcea643b63effd14c00c6109fbdfc4b8654e1de00f99",
+      "seed_sha256": "28f84180024fbdbbfc151d679a6231810f63fa0f1c92c671251e2a3f4b5dab50",
+      "seed_bytes": 1778061
+    },
+    {
+      "dialect": "postgresql",
+      "database": "debit_card_specializing",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:07d35dab85c031c091ed2e0b49c3b97ddd64e1f23583c61fb3f8fcf438f3a01e",
+      "layer": "sha256:a76f89f97fab5e7f5782be3052fc4ed75cc99f5517371907e5cb1a741e579b34",
+      "seed_sha256": "95c11dce484e1af8261994a1c97ed1ab92ea86c5ee217f7fde9e7d5041cefc06",
+      "seed_bytes": 2554025
+    },
+    {
+      "dialect": "postgresql",
+      "database": "formula_1",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:de7c4d9b15ebaa0eec88203d9b47786c777b7982b6ad9136a542362a733b75b1",
+      "layer": "sha256:c06e01e1ab171eb9ce4cbe33b1f48ba515997ab097c9d6169c57665be5b8f0fd",
+      "seed_sha256": "6d468928b8a55e7b0ef5ad22d32fd9dc51a39ff1b4620a20578ae8a1db459167",
+      "seed_bytes": 4481064
+    },
+    {
+      "dialect": "postgresql",
+      "database": "financial",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:55338a993e12a17776921b537997a73b1e54779f419068de5d91d20156308c9c",
+      "layer": "sha256:f9937b5a365b060417ab7e5520717d1a8788d7b1f534d64f25b186ef822a5122",
+      "seed_sha256": "6d111d08ed187649c550e42e91d7615b5a3f7fa809e5c9ccb18a555f1c8b34c7",
+      "seed_bytes": 11428860
+    },
+    {
+      "dialect": "mysql",
+      "database": "european_football_2",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:fbdae4e944c1af50ae87b6c898680800780519ff087c8b8a3b9a8c78db3cb09f",
+      "layer": "sha256:234491f4d8a8a41f59722888494755aa32cbfe8b83c00404f62d6b04fa3d2b5e",
+      "seed_sha256": "62ca0593d134dd541c0211c1570334e6b0526890c2c35673aaea12bd207f5eae",
+      "seed_bytes": 39998800
+    },
+    {
+      "dialect": "mysql",
+      "database": "card_games",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:15e38648b5e41a5e0c212b9aaa7719e3a814b9a9715ca6357fb844b13fb4ab0c",
+      "layer": "sha256:79535b431a20e57063f415d8aea14b27c016b2315411fc2e6762b01c8e188184",
+      "seed_sha256": "7e259e653c3c4f1dee20d66a29f87f4de5e302fdb1da0ee057c9a0eebd748386",
+      "seed_bytes": 57791904
+    },
+    {
+      "dialect": "postgresql",
+      "database": "european_football_2",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:eac976dc6b19466471200ff6a9523362116c4428a1745f24f2386d14101cd8de",
+      "layer": "sha256:a542ace1989bc72957615940b4d44de67104d0274e5ce8e8436c29848f1269e9",
+      "seed_sha256": "fd634a53f1aad8b03ed2535c2f27ddb37f6b9a66d20fd402f6170dd1f1d94ac4",
+      "seed_bytes": 25662942
+    },
+    {
+      "dialect": "postgresql",
+      "database": "card_games",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:1f3311740ffe19b8f38f4f5b9111b1094c64c949ad218b668d4e18f92d8429ed",
+      "layer": "sha256:b28544c0da652ce8d6e8419f3b3ff6a0c75e268df85f01f4700fc7c482b5ce3f",
+      "seed_sha256": "20c0a1fa1e7d29d87fb0f0cf32cd878bd735d99b3d9227709a5b111bf7923fc4",
+      "seed_bytes": 47590613
+    },
+    {
+      "dialect": "mysql",
+      "database": "codebase_community",
+      "image": "3036197201/bird-mini-dev-mysql@sha256:5be5a1598ff11653275888f27d30a937549a75259905c0dfadfd36cda1562304",
+      "layer": "sha256:2b53e0899847c4f37da70efc24a1e0438df0f97b4ba5a440dcbb67a939ed3436",
+      "seed_sha256": "5dc67d060a4fff299b82cde852840efd8cc9fb3656929133125ef24481cd1cb6",
+      "seed_bytes": 151536907
+    },
+    {
+      "dialect": "postgresql",
+      "database": "codebase_community",
+      "image": "3036197201/bird-mini-dev-postgresql@sha256:781cd2ff2abd4df732ce0a056c524efce985ecb899057bc8108367806123aa1d",
+      "layer": "sha256:72633b5c9eb244ca8910425c37372d4cba0a5f6596fff408e5c3c7e3c7c9f109",
+      "seed_sha256": "8abc5c910c784dc133fb69ac66c894cba4a4948fdb03547b41672766ea024028",
+      "seed_bytes": 128521068
+    }
+  ],
+  "evaluator": {
+    "repo": "https://github.com/bird-bench/mini_dev",
+    "commit": "1c49a375e76c471e218564da3f4617513d33e371",
+    "files": {
+      "evaluation_ex.py": "da1bbcd4530be83692d7c650c814ea9704bb710d0c953eb75d02ccb38233cf89",
+      "evaluation_utils.py": "f6943d249caac5aeaef9bce21d43dbf29dcef85a0c965a76df032a9542f308bf"
+    },
+    "timeout_seconds": 30,
+    "parallel_pairs_per_dialect": 2
+  },
+  "environment": {
+    "python": "3.12.10",
+    "SQLite": "3.49.1",
+    "MySQL": "8.4.0",
+    "PostgreSQL": "14.12",
+    "PyMySQL": "1.1.1",
+    "psycopg2_binary": "2.9.9",
+    "func_timeout": "4.3.5"
   },
   "runtime": {
-    "gitCommit": "d24c86b2ac3be8883e8a437a8c61e74c60bed0ad",
-    "imageId": "sha256:e9b746fc9c58709036c9a3050f6e89ce6266392c4a55d18cf3405e81638be8a3",
-    "wheelSha256": "8cc5ac3a6014cc04601125ffbd0865105b21da8f15ed0d92cc582d9b3d44352c",
-    "worktreeSha256": "a220ccb393c1ad2a57649916b7fc4403a30b0cb7a00dbb92ea3d5acb8f4ae45e"
+    "generator": "Cervus + DeepSeek-V4.1-Flash",
+    "interface": "Cervus MCP external plan",
+    "session_model": "deepseek-v4.1-flash",
+    "sqlite_cervus": "b66495954",
+    "rebind_base": "64652f05c",
+    "rebind_worktree_manifest_sha256": "330db30f73901d3f928de1839a440cce9439fac7f2d364ea52a3d0166b694bab"
   },
-  "scorer": {
-    "helper": {
-      "sha256": "f6943d249caac5aeaef9bce21d43dbf29dcef85a0c965a76df032a9542f308bf",
-      "url": "https://raw.githubusercontent.com/bird-bench/mini_dev/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_utils.py"
+  "outcomes": {
+    "sqlite": {
+      "MATCH": 378,
+      "MISMATCH": 122
     },
-    "script": {
-      "sha256": "da1bbcd4530be83692d7c650c814ea9704bb710d0c953eb75d02ccb38233cf89",
-      "url": "https://raw.githubusercontent.com/bird-bench/mini_dev/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_ex.py"
+    "mysql": {
+      "MATCH": 360,
+      "MISMATCH": 139,
+      "TIMEOUT": 1
+    },
+    "postgresql": {
+      "MATCH": 369,
+      "MISMATCH": 131
     }
   },
-  "sqlite_version": "3.49.1"
+  "score_files": {
+    "per-question.csv": "fb87635a1dd7248433e9902b2dcf6899841bbf3a36848026ec05b038bbcf7ac6",
+    "per-database.csv": "3b93f727c7eb50b1fee416919e918bc59bcb6675ff6c30da175d3fc77db1ab37",
+    "replay.py": "f0ca5a2b1618f859871d8d066330f9d9ccaac3c15c7101ba368af3a2a08d1502"
+  }
 }

@@ -1,0 +1,12 @@
+db_id,n_per_dialect,sqlite,mysql,postgresql,total
+california_schools,49,34,34,33,101
+card_games,69,49,47,49,145
+codebase_community,31,21,19,22,62
+debit_card_specializing,14,9,9,9,27
+european_football_2,31,26,25,25,76
+financial,46,31,28,26,85
+formula_1,55,51,50,51,152
+student_club,37,28,26,26,80
+superhero,50,34,33,34,101
+thrombosis_prediction,86,64,60,63,187
+toxicology,32,31,29,31,91
