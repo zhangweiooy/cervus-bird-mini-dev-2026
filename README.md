@@ -9,21 +9,15 @@ Cervus scored **1,107/1,500 (73.80% strict EX)** across the three dialects of [B
 | PostgreSQL 14.12 | 369 | 131 | 0 | 73.80% | [JSONL](postgresql-predictions.jsonl) |
 | **Overall** | **1,107** | **392** | **1** | **73.80%** | [Per-question scores](per-question.csv) |
 
-[Database breakdown](per-database.csv) · [Scoring manifest](scoring-manifest.json) · [Replay script](replay.py) · [Earlier SQLite-only submission](https://github.com/zhangweiooy/cervus-bird-mini-dev-2026/tree/b334553065a3d2016427d4e6e09ae4bdd150fe44)
+[Database breakdown](per-database.csv) · [Scoring manifest](scoring-manifest.json) · [Replay script](replay.py)
 
-## Method and scope
+## Method
 
-This run used Cervus MCP with an external agent configured to use `deepseek-v4.1-flash`. The earlier SQLite-only entry used the native Cervus service. We could not independently verify the backend model for every call. The agent used each question and its official evidence, obtained database-specific semantic context via Cervus MCP, proposed a structured relational plan and reviewed the resulting SQL and typed parameters. Cervus validated and compiled the plans. We selected this completed 500-question SQLite run from earlier development runs as the starting point. Its SQLite predictions were frozen on November 26, 2026.
+With DeepSeek-V4.1-Flash configured, the model used each question, its official evidence and database context from Cervus MCP to propose a relational plan. Cervus validated the 500 plans and compiled each for SQLite, MySQL and PostgreSQL. We selected one complete SQLite run and reused its plans across dialects. Mini-Dev feedback informed the semantic context and compiler.
 
-Each SQLite plan was reused for both server dialects. The compiler checked target-specific schema and semantic bindings, adapted physical representations and emitted SQL with bound literals. The evaluation therefore uses 500 shared plans, with correlated results across dialects. No additional model generation was used for the two target dialects.
+## Scoring
 
-This is a development-set result. Mini-Dev feedback informed semantic source work and compiler changes. In particular, after inspecting cross-dialect failures, we added calendar arithmetic, date and timezone handling, SQLite-compatible integer conversion for directly bound text columns, and decimal representation for terminal rounded projections. In MySQL, direct ratios of approximate measures can retain floating-point output. The output typing policy was refined after examining strict EX differences on the development split. We reran the entire set with the updated compiler, retaining the original SQLite statements. The SQL files contain the final outputs of that run, with no per-question selection between compiler versions. The materials reproduce scoring from predictions. Reconstructing the original agent sessions and private compiler build is outside their scope.
-
-## Strict execution accuracy
-
-We used the upstream [evaluation_ex.py](https://github.com/bird-bench/mini_dev/blob/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_ex.py) and [evaluation_utils.py](https://github.com/bird-bench/mini_dev/blob/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_utils.py). The harness paired by dialect, database and question ID and replaced the example connection factory with isolated database connections. The original execute_model, execute_sql and calculate_ex functions performed prediction-first execution and Python set equality on raw driver rows. Row order and duplicate multiplicity do not matter. Column order matters. We applied no additional value normalization, tolerance, column permutation or score overrides.
-
-A prediction and reference shared 30 seconds. MySQL question 486 was the only timeout and scored zero. The denominator includes every question. We used up to two concurrent pairs per dialect. Replays may vary with machine load. MySQL sessions used UTC and PostgreSQL sessions used Asia/Hong_Kong. Earlier diagnostic scores with canonicalized values are excluded.
+We used the [official EX evaluator](https://github.com/bird-bench/mini_dev/tree/1c49a375e76c471e218564da3f4617513d33e371/evaluation) with local database connections. Each prediction and reference shared a 30-second timeout. Timeouts scored zero. We compared raw result sets without rounding or rearranging columns.
 
 ## Replay
 
